@@ -2,6 +2,11 @@ name: MSIX (Microsoft Store)
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "MSIX package version (4 parts, ex.: 0.1.2.1)"
+        required: true
+        default: "0.1.2.1"
 
 permissions:
   contents: read
@@ -29,7 +34,7 @@ jobs:
         run: npm ci
 
       - name: Build MSIX
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-msix.ps1
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-msix.ps1 -Version "${{ inputs.version }}"
 
       - name: Upload MSIX
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
