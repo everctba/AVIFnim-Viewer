@@ -2,19 +2,19 @@
 
 Pasta de artefatos locais (binários **não** versionados; README/checksums são).
 
-## Build atual — app 0.1.2; MSIX da Store 0.1.2.1 (build `b87ee5e`; About mostra versão | commit - data)
+## Build atual — app 0.1.2; MSIX da Store 0.1.3.0 (build `6ccca00`; About mostra versão | commit - data)
 
 | Arquivo | Plataforma | Tamanho | SHA-256 |
 |---|---|---|---|
 | `AVIFnim.Viewer_0.1.2_x64-setup.exe` | Windows 10/11 x64 (NSIS) | 3,77 MB | `62890fff…7dd429` |
 | `AVIFnim.Viewer_0.1.2_x64-unpacked/AVIFnim Viewer.exe` | Windows x64 **portátil** (sem instalar) | 6,43 MB | `822d1b22…dd766a` |
-| `AVIFnim.Viewer_0.1.2.1_x64.msix` | Windows x64 — **Microsoft Store** (sem assinatura) | 4,31 MB | `a273a6cb…ab0afa` |
+| `AVIFnim.Viewer_0.1.3.0_x64.msix` | Windows x64 — **Microsoft Store** (sem assinatura) | 4,31 MB | `6ee29774…be0a92` |
 | `avifnim-viewer_0.1.2_amd64.deb` | Linux x64 (Ubuntu 22.04+/Mint) | 4,30 MB | `1e52db61…766e3d` |
 | `AVIFnim.Viewer_0.1.2_universal.dmg` | macOS 13+ (Intel + Apple Silicon) | 12,68 MB | `15850ccd…254bd3` |
 
-> MSIX package version **0.1.2.1** (`EversonMayer.AVIFnimViewer_0.1.2.1_X64_`) para atualizar sem
-> conflitar com o 0.1.2.0 antigo. Declara **fileTypeAssociation** para `.avif`, `.webp`, `.gif`,
-> `.ppm/.pgm/.pbm/.pnm`; a Store aparece no “Abrir com”/Aplicativos padrão, mas o usuário escolhe.
+> MSIX package version **0.1.3.0** (`EversonMayer.AVIFnimViewer_0.1.3.0_X64_`): revision 0, exigido
+> pela Store. Declara **fileTypeAssociation** para `.avif`, `.webp`, `.gif`, `.ppm/.pgm/.pbm/.pnm`;
+> a Store aparece no “Abrir com”/Aplicativos padrão, mas o usuário escolhe.
 > About mostra `0.1.2 | b87ee5e - 2026-12-02` (versão do app | commit - data).
 
 **Portátil (unpacked):** abra `AVIFnim.Viewer_0.1.2_x64-unpacked/AVIFnim Viewer.exe` diretamente —

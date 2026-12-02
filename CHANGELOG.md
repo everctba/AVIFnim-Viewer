@@ -10,8 +10,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - **Novo ícone do aplicativo** (design do owner, `icone.png` → ícones Windows/macOS/Linux).
 - **About com build stamp**: mostra `versão | commit curto - data` (ex.: `0.1.2 | 7028666 - 2026-12-02`),
   gerado automaticamente no build via Git.
-- **MSIX 0.1.2.1**: versão de pacote incrementada para atualizar a Store sem conflitar com o
-  0.1.2.0 antigo; mantém as associações e o build stamp.
+- **MSIX 0.1.3.0**: versão de pacote válida para a Store (revision 0), sem conflitar com o
+  0.1.2.0 antigo; mantém associações e build stamp.
 - **`.deb`: descrição fixa em inglês** (short/long), independente do idioma do sistema.
 - **Linux: desinstalação remove o atalho do Desktop** de todos os usuários humanos, funcionando
   também pela interface gráfica (quando `SUDO_USER`/`PKEXEC_UID` não existem).
