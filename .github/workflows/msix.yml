@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "MSIX package version (4 parts, ex.: 0.1.2.1)"
+        description: "MSIX package version (4 parts, revision must be 0, ex.: 0.1.3.0)"
         required: true
-        default: "0.1.2.1"
+        default: "0.1.3.0"
 
 permissions:
   contents: read
