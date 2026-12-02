@@ -81,6 +81,7 @@ const I18N = {
     "settings.assoc.default": "Definir como padrão…",
     "settings.assoc.hint": "Abre as configurações do sistema; o app não altera o padrão silenciosamente.",
     "settings.assoc.platformNote": "No Linux, as associações são definidas pelo sistema (menu “Abrir com” do gerenciador de arquivos). No macOS, use “Abrir com” → “Alterar tudo” no Finder.",
+    "settings.assoc.msixNote": "No pacote da Microsoft Store, as associações são gerenciadas pelo Windows. Abra Configurações → Aplicativos → Aplicativos padrão e escolha o AVIFnim Viewer para AVIF, WebP, GIF e PPM/PNM. O app não altera o padrão sozinho.",
     "settings.macAssoc.title": "Associações no macOS",
     "settings.macAssoc.desc": "Define o AVIFnim Viewer como app padrão para AVIF, WebP, GIF e PPM/PNM.",
     "settings.macAssoc.button": "Definir como padrão no macOS",
@@ -211,6 +212,7 @@ const I18N = {
     "settings.assoc.default": "Set as default…",
     "settings.assoc.hint": "Opens the system settings; the app never silently changes defaults.",
     "settings.assoc.platformNote": "On Linux, file associations are managed by the system (the file manager’s “Open with” menu). On macOS, use “Open with” → “Change All” in Finder.",
+    "settings.assoc.msixNote": "In the Microsoft Store package, file associations are managed by Windows. Open Settings → Apps → Default apps and choose AVIFnim Viewer for AVIF, WebP, GIF and PPM/PNM. The app never changes defaults silently.",
     "settings.macAssoc.title": "Associations on macOS",
     "settings.macAssoc.desc": "Sets AVIFnim Viewer as the default app for AVIF, WebP, GIF and PPM/PNM.",
     "settings.macAssoc.button": "Set as default on macOS",
@@ -1125,10 +1127,16 @@ function applyPlatformMenu() {
   const msix = !!(state.appInfo && state.appInfo.msix);
   const assocSection = $("settings-assoc");
   const assocNote = $("settings-assoc-note");
+  const msixNote = $("settings-assoc-msix-note");
   if (assocSection) assocSection.hidden = !isWindows || msix;
   const macAssoc = $("settings-mac-assoc");
   if (macAssoc) macAssoc.hidden = state.platform !== "macos";
-  if (assocNote) assocNote.hidden = state.platform === "macos" || (isWindows && !msix);
+  if (assocNote) {
+    assocNote.hidden = state.platform === "macos" || isWindows;
+  }
+  if (msixNote) {
+    msixNote.hidden = !(isWindows && msix);
+  }
 }
 
 function showCtxMenu(clientX, clientY) {
