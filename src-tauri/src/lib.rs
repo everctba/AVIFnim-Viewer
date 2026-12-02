@@ -115,6 +115,10 @@ pub struct ImageData {
 pub struct AppInfo {
     pub name: String,
     pub version: String,
+    /// Commit curto do Git usado no build.
+    pub build_commit: String,
+    /// Data do commit do build (YYYY-MM-DD).
+    pub build_date: String,
     pub author: String,
     pub email: String,
     pub license: String,
@@ -595,6 +599,8 @@ fn app_info() -> AppInfo {
     AppInfo {
         name: "AVIFnim Viewer".into(),
         version: env!("CARGO_PKG_VERSION").into(),
+        build_commit: env!("AVIFNIM_BUILD_COMMIT").into(),
+        build_date: env!("AVIFNIM_BUILD_DATE").into(),
         author: "Everson Mayer".into(),
         email: "mayerdesigner@gmail.com".into(),
         license: "MIT".into(),

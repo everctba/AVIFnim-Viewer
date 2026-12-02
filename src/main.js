@@ -456,12 +456,26 @@ async function loadSettings() {
   }
 }
 
+function setAboutBuild(info) {
+  const el = $("about-build");
+  if (!el) return;
+  if (!info) {
+    el.textContent = "";
+    return;
+  }
+  const commit = info.buildCommit || "dev";
+  const date = info.buildDate || "";
+  el.textContent =
+    info.version + " | " + commit + (date ? " - " + date : "");
+}
+
 async function loadAppInfo() {
   try {
     state.appInfo = await invoke("app_info");
     state.platform = (state.appInfo && state.appInfo.platform) || "windows";
     const version = $("about-version");
     if (version && state.appInfo) version.textContent = "v" + state.appInfo.version;
+    setAboutBuild(state.appInfo);
     const site = $("about-site");
     if (site && state.appInfo) {
       const host = (state.appInfo.siteUrl || "").replace(/^https?:\/\//, "");
@@ -1397,6 +1411,7 @@ function fillAbout() {
   const info = state.appInfo;
   if (!info) return;
   $("about-version").textContent = "v" + info.version;
+  setAboutBuild(info);
   $("about-site").textContent = (info.siteUrl || "").replace(/^https?:\/\//, "") || "—";
   if (info.siteUrl) $("about-site").setAttribute("href", info.siteUrl);
   const cta = $("about-avifnim-cta");
