@@ -15,6 +15,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   antigo não existir mais (antes só removia quando o alvo do `.lnk` ainda batia).
 - **Windows: uninstaller limpa HKCU e HKLM** em “Apps e recursos”, incluindo chaves órfãs de
   instalações antigas cujo `uninstall.exe` não existe mais.
+- **MSIX/Store: associações de arquivo** declaradas para AVIF, WebP, GIF e PPM/PNM; o usuário
+  escolhe o padrão em Aplicativos padrão. Nota da UI corrigida para o caso Windows Store.
 - **CTA do AVIFnim**: o botão do banner/About abre a página de compra do site (`#comprar`) no
   navegador, com abertura destacada (não bloqueia a UI).
 - **Linux: AVIF nativo (libavif + dav1d)**: fallback AVIF do Linux passou a usar libavif/dav1d
