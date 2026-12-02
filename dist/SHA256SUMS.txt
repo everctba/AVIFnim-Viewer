@@ -1,5 +1,5 @@
 1e52db6154a339192656cfdd5b3a5fe6c60e3a92507fae0d87d88dc4d9766e3d  avifnim-viewer_0.1.2_amd64.deb
+a273a6cb81f22487ae0e62f0484f0d1f0dbc5903d72e67983a8c76357aab0afa  AVIFnim.Viewer_0.1.2.1_x64.msix
 15850ccd0aa8ac3751f3fe1d959fc97e29553cb75ace5ed0676735c30b254bd3  AVIFnim.Viewer_0.1.2_universal.dmg
 62890fff68eb190e930bf851ce58d78a2720f1dcf6024f11f6f45ab52d7dd429  AVIFnim.Viewer_0.1.2_x64-setup.exe
-5024dac8d40ac172f7743a6e93a875596824f0f56983977f245fd7e2775c886f  AVIFnim.Viewer_0.1.2_x64.msix
 822d1b22c658b1dc256642054bc116ba6f05f3afad9ed1945dd85828ebdd766a  AVIFnim.Viewer_0.1.2_x64-unpacked/AVIFnim Viewer.exe
