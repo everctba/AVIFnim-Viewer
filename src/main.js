@@ -1025,6 +1025,21 @@ function updateZoomLabel() {
   label.textContent = Math.round(effectiveZoomScale() * 100) + "%";
 }
 
+function canPanNow() {
+  if (state.fitMode) return false;
+  const viewport = $("viewport");
+  if (!viewport) return false;
+  const w = mediaWidth();
+  const h = mediaHeight();
+  if (!w || !h) return false;
+  const scaledW = w * state.zoom;
+  const scaledH = h * state.zoom;
+  return (
+    scaledW > viewport.clientWidth + 0.5 ||
+    scaledH > viewport.clientHeight + 0.5
+  );
+}
+
 function applyView() {
   const img = $("viewer-img");
   const canvas = $("avif-canvas");
@@ -1036,7 +1051,7 @@ function applyView() {
     : "";
   if (img) img.style.transform = transform;
   if (canvas) canvas.style.transform = transform;
-  viewport.classList.toggle("can-pan", actual && state.zoom > 1);
+  viewport.classList.toggle("can-pan", actual && canPanNow());
   updateZoomLabel();
 }
 
@@ -1688,7 +1703,7 @@ function setupClickToAdvance() {
 function setupPointerPan() {
   const viewport = $("viewport");
   viewport.addEventListener("pointerdown", (event) => {
-    if (state.fitMode || state.zoom <= 1) return;
+    if (!canPanNow()) return;
     state.dragging = true;
     state.dragStart = { x: event.clientX - state.panX, y: event.clientY - state.panY };
     viewport.classList.add("panning");
