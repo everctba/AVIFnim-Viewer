@@ -2,18 +2,19 @@
 
 Pasta de artefatos locais (binários **não** versionados; README/checksums são).
 
-## Build atual — app 0.1.2; Windows NSIS/portátil `7024232`; MSIX Store 0.1.3.0 (`6ccca00`)
+## Build atual — app 0.1.2; Windows/Linux/macOS `f711982`; MSIX Store 0.1.3.0 (`6ccca00`)
 
 | Arquivo | Plataforma | Tamanho | SHA-256 |
 |---|---|---|---|
-| `AVIFnim.Viewer_0.1.2_x64-setup.exe` | Windows 10/11 x64 (NSIS) | 3,77 MB | `948c2313…646533` |
-| `AVIFnim.Viewer_0.1.2_x64-unpacked/AVIFnim Viewer.exe` | Windows x64 **portátil** (sem instalar) | 6,43 MB | `cbedeff3…4bb444` |
+| `AVIFnim.Viewer_0.1.2_x64-setup.exe` | Windows 10/11 x64 (NSIS) | 3,77 MB | `902ef973…703e9e` |
+| `AVIFnim.Viewer_0.1.2_x64-unpacked/AVIFnim Viewer.exe` | Windows x64 **portátil** (sem instalar) | 6,43 MB | `99c4885d…7e159a` |
 | `AVIFnim.Viewer_0.1.3.0_x64.msix` | Windows x64 — **Microsoft Store** (sem assinatura) | 4,31 MB | `6ee29774…be0a92` |
-| `avifnim-viewer_0.1.2_amd64.deb` | Linux x64 (Ubuntu 22.04+/Mint) | 4,30 MB | `1e52db61…766e3d` |
-| `AVIFnim.Viewer_0.1.2_universal.dmg` | macOS 13+ (Intel + Apple Silicon) | 12,68 MB | `15850ccd…254bd3` |
+| `avifnim-viewer_0.1.2_amd64.deb` | Linux x64 (Ubuntu 22.04+/Mint) | 4,30 MB | `11072f17…90c239` |
+| `AVIFnim.Viewer_0.1.2_universal.dmg` | macOS 13+ (Intel + Apple Silicon) | 12,68 MB | `753ed170…4db9b4` |
 
-> Windows NSIS/portátil incluem o pan em 100% (`7024232`, About: `0.1.2 | 7024232 - 2026-12-03`).
-> MSIX 0.1.3.0 (`6ccca00`) foi gerado antes do fix de pan; para a Store com esse fix, use 0.1.4.0.
+> Build `f711982` inclui **pan em 100%** e **modo textura seamless com Tab**
+> (About: `0.1.2 | f711982 - 2026-12-13`).
+> MSIX 0.1.3.0 (`6ccca00`) foi gerado antes do pan/textura; para a Store com esses recursos, use 0.1.4.0.
 
 > MSIX package version **0.1.3.0** (`EversonMayer.AVIFnimViewer_0.1.3.0_X64_`): revision 0, exigido
 > pela Store. Declara **fileTypeAssociation** para `.avif`, `.webp`, `.gif`, `.ppm/.pgm/.pbm/.pnm`;

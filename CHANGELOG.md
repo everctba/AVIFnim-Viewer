@@ -12,6 +12,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   gerado automaticamente no build via Git.
 - **MSIX 0.1.3.0**: versão de pacote válida para a Store (revision 0), sem conflitar com o
   0.1.2.0 antigo; mantém associações e build stamp.
+- **Modo textura seamless**: `Tab` liga/desliga a repetição da imagem atual no viewport inteiro,
+  atualizando também frames animados; `Esc` também sai do modo.
 - **Pan em 100%**: o cursor “mão” e o arrasto funcionam quando a imagem em tamanho real já
   ultrapassa o viewport (antes só em zoom > 100%).
 - **`.deb`: descrição fixa em inglês** (short/long), independente do idioma do sistema.
