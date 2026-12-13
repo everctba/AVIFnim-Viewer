@@ -138,6 +138,8 @@ const I18N = {
     "promo.cta": "Conhecer o AVIFnim",
 
     "toast.assoc": "Associação atualizada: {fmt}",
+    "toast.textureOn": "Modo textura ativado — Tab para sair",
+    "toast.textureOff": "Modo textura desativado",
     "toast.saveFail": "Falha ao salvar as configurações",
     "toast.linkPending": "O link oficial do AVIFnim será adicionado em breve.",
     "toast.reset": "Configurações restauradas",
@@ -269,6 +271,8 @@ const I18N = {
     "promo.cta": "Meet AVIFnim",
 
     "toast.assoc": "Association updated: {fmt}",
+    "toast.textureOn": "Texture mode on — press Tab to exit",
+    "toast.textureOff": "Texture mode off",
     "toast.saveFail": "Failed to save settings",
     "toast.linkPending": "The official AVIFnim link will be added soon.",
     "toast.reset": "Settings restored",
@@ -315,6 +319,7 @@ const state = {
   bannerDismissedSession: false,
   dragging: false,
   dragStart: null,
+  textureMode: false,
   modalOpen: null,
   toastTimer: null,
   bench: false,
@@ -526,6 +531,7 @@ async function showCurrent() {
   if (!entry) return;
   hideCtxMenu();
   hideError();
+  if (state.textureMode) setTextureMode(false, true);
   stopAvifStream();
   $("avif-canvas").classList.add("hidden");
   $("viewer-img").classList.remove("hidden");
@@ -663,6 +669,7 @@ async function startAvifStream(path) {
     }
 
     ctx.putImageData(new ImageData(rgba, width, height), 0, 0);
+    if (state.textureMode) refreshTexturePreview();
     if (index === 0) updateZoomLabel();
   };
 
@@ -1026,7 +1033,7 @@ function updateZoomLabel() {
 }
 
 function canPanNow() {
-  if (state.fitMode) return false;
+  if (state.fitMode || state.textureMode) return false;
   const viewport = $("viewport");
   if (!viewport) return false;
   const w = mediaWidth();
@@ -1061,6 +1068,93 @@ function resetView() {
   state.panX = 0;
   state.panY = 0;
   applyView();
+}
+
+function textureSource() {
+  const canvas = $("avif-canvas");
+  if (canvas && !canvas.classList.contains("hidden") && canvas.width > 0) {
+    return canvas;
+  }
+  const img = $("viewer-img");
+  if (
+    img &&
+    !img.classList.contains("hidden") &&
+    img.complete &&
+    img.naturalWidth > 0
+  ) {
+    return img;
+  }
+  return null;
+}
+
+function refreshTexturePreview() {
+  if (!state.textureMode) return;
+  const preview = $("texture-preview");
+  const source = textureSource();
+  if (!preview || !source) return;
+
+  const vw = preview.clientWidth;
+  const vh = preview.clientHeight;
+  if (!vw || !vh) return;
+
+  const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+  const pixelWidth = Math.round(vw * dpr);
+  const pixelHeight = Math.round(vh * dpr);
+  if (preview.width !== pixelWidth || preview.height !== pixelHeight) {
+    preview.width = pixelWidth;
+    preview.height = pixelHeight;
+  }
+
+  const ctx = preview.getContext("2d");
+  if (!ctx) return;
+  const sw = source.tagName === "CANVAS" ? source.width : source.naturalWidth;
+  const sh = source.tagName === "CANVAS" ? source.height : source.naturalHeight;
+  if (!sw || !sh) return;
+
+  // Mostra pelo menos 2 tiles em cada eixo quando a imagem e grande,
+  // mantendo 1:1 quando a textura ja e pequena.
+  const scale = Math.min(1, (vw * 0.5) / sw, (vh * 0.5) / sh) || 1;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, vw, vh);
+  ctx.save();
+  ctx.scale(scale, scale);
+  const pattern = ctx.createPattern(source, "repeat");
+  if (pattern) {
+    ctx.fillStyle = pattern;
+    ctx.fillRect(0, 0, vw / scale, vh / scale);
+  }
+  ctx.restore();
+}
+
+function setTextureMode(enabled, silent = false) {
+  if (enabled === state.textureMode) return;
+  const preview = $("texture-preview");
+  const viewport = $("viewport");
+  if (!preview || !viewport) return;
+
+  if (enabled) {
+    if (!textureSource()) return;
+    state.textureMode = true;
+    viewport.classList.add("texture-mode");
+    preview.classList.remove("hidden");
+    refreshTexturePreview();
+    if (!silent) toast(t("toast.textureOn"));
+  } else {
+    state.textureMode = false;
+    viewport.classList.remove("texture-mode");
+    preview.classList.add("hidden");
+    if (!silent) toast(t("toast.textureOff"));
+  }
+}
+
+function toggleTextureMode() {
+  if (state.textureMode) {
+    setTextureMode(false);
+    return;
+  }
+  if (!state.current || !textureSource()) return;
+  setTextureMode(true);
 }
 
 function setFit() {
@@ -1573,6 +1667,9 @@ function setupKeyboard() {
       } else if (state.modalOpen) {
         closeModal(state.modalOpen);
         event.preventDefault();
+      } else if (state.textureMode) {
+        setTextureMode(false);
+        event.preventDefault();
       } else if (document.fullscreenElement) {
         document.exitFullscreen().catch(() => {});
         event.preventDefault();
@@ -1587,6 +1684,21 @@ function setupKeyboard() {
     }
     if (state.modalOpen) return;
     if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+    if (event.key === "Tab" && !event.shiftKey) {
+      const target = event.target;
+      const interactive =
+        target &&
+        target.closest &&
+        target.closest(
+          "input, textarea, select, button, a, [contenteditable='true']",
+        );
+      if (!interactive) {
+        event.preventDefault();
+        toggleTextureMode();
+        return;
+      }
+    }
 
     switch (event.key) {
       case "ArrowLeft":
@@ -1725,7 +1837,7 @@ function setupPointerPan() {
   viewport.addEventListener(
     "wheel",
     (event) => {
-      if (!state.current) return;
+      if (!state.current || state.textureMode) return;
       event.preventDefault();
       hideCtxMenu();
       zoomBy(event.deltaY < 0 ? 1.12 : 1 / 1.12);
@@ -1735,6 +1847,12 @@ function setupPointerPan() {
 }
 
 function bindUi() {
+  $("viewer-img").addEventListener("load", () => {
+    if (state.textureMode) refreshTexturePreview();
+  });
+  window.addEventListener("resize", () => {
+    if (state.textureMode) refreshTexturePreview();
+  });
   $("btn-open").addEventListener("click", openDialog);
   $("btn-open-empty").addEventListener("click", openDialog);
   $("btn-autoplay").addEventListener("click", toggleAutoplay);
